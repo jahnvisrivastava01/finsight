@@ -1,0 +1,189 @@
+{
+  "version": "2.0.0",
+  "trained_on": "2026-12-11",
+  "fast_mode": true,
+  "versions": {
+    "sklearn": "1.10.0",
+    "python": "3.12.10"
+  },
+  "data_quality": {
+    "rows": 10127,
+    "columns": 23,
+    "duplicate_rows": 0,
+    "missing_cells": 0,
+    "churn_rate": 0.1606596227905599,
+    "leakage_columns_removed": [
+      "Naive_Bayes_Classifier_Attrition_Flag_Card_Category_Contacts_Count_12_mon_Dependent_count_Education_Level_Months_Inactive_12_mon_1",
+      "Naive_Bayes_Classifier_Attrition_Flag_Card_Category_Contacts_Count_12_mon_Dependent_count_Education_Level_Months_Inactive_12_mon_2"
+    ],
+    "unknown_category_share": {
+      "Education_Level": 0.14999506270366347,
+      "Marital_Status": 0.07396069912116125,
+      "Income_Category": 0.10980547052434086
+    },
+    "open_to_buy_is_exact_identity": true,
+    "leakage_auc_if_used": 1.0
+  },
+  "split": {
+    "train": 8101,
+    "test": 2026,
+    "test_churn_rate": 0.16041461006910168
+  },
+  "selected_model": "LightGBM",
+  "tuning": {
+    "skipped": true
+  },
+  "test": {
+    "roc_auc": 0.9930629041740152,
+    "roc_auc_ci95": [
+      0.9901279703434896,
+      0.9955456933062545
+    ],
+    "pr_auc": 0.9690481854643709,
+    "pr_auc_ci95": [
+      0.956926286103354,
+      0.9796404353242996
+    ],
+    "calibrated": {
+      "roc_auc": 0.9930629041740152,
+      "pr_auc": 0.9690481854643709,
+      "brier": 0.022414400097489358,
+      "ece": 0.0116170263649829
+    },
+    "uncalibrated": {
+      "roc_auc": 0.9933939311717089,
+      "pr_auc": 0.9697472807588818,
+      "brier": 0.023335596800630555,
+      "ece": 0.016871430180048292
+    }
+  },
+  "operating_points": {
+    "net_value_optimal": {
+      "threshold": 0.18,
+      "recall": 0.9353846153846154,
+      "precision": 0.8238482384823849,
+      "f1": 0.8760806916426513,
+      "f2": 0.9107249850209707
+    },
+    "f2_optimal": {
+      "threshold": 0.18333333333333335,
+      "recall": 0.9353846153846154,
+      "precision": 0.8238482384823849,
+      "f1": 0.8760806916426513,
+      "f2": 0.9107249850209707
+    }
+  },
+  "thresholds": {
+    "net_value": 0.18,
+    "f2": 0.18333333333333335
+  },
+  "business": {
+    "assumptions": {
+      "interchange_rate": 0.015,
+      "revolving_yield": 0.12,
+      "horizon_years": 3.0,
+      "offer_cost": 20.0,
+      "save_rate": 0.25
+    },
+    "strategies": [
+      {
+        "Strategy": "Do nothing",
+        "Contacted": 0,
+        "Net value": 0.0
+      },
+      {
+        "Strategy": "Contact everyone",
+        "Contacted": 2026,
+        "Net value": -8347.91375
+      },
+      {
+        "Strategy": "Random (same budget)",
+        "Contacted": 369,
+        "Net value": -1520.4245674975318
+      },
+      {
+        "Strategy": "FinSight model",
+        "Contacted": 369,
+        "Net value": 21864.104999999996
+      }
+    ],
+    "optimal": {
+      "threshold": 0.11,
+      "contacted": 402.0,
+      "churners_caught": 313.0,
+      "churners_total": 325.0,
+      "recall": 0.963076923076923,
+      "precision": 0.7786069651741293,
+      "gain": 30582.618749999998,
+      "cost": 8040.0,
+      "net_value": 22542.618749999998
+    }
+  },
+  "ablation_roc_auc": {
+    "all_features": 0.9933939311717089,
+    "without_engineered_features": 0.9933342377786822,
+    "with_gender_added": 0.9938678605345272
+  },
+  "segmentation": {
+    "silhouette_by_k": {
+      "3": 0.18597985580814844,
+      "4": 0.19907014878482623,
+      "5": 0.18697170428188525,
+      "6": 0.18062844860858626
+    },
+    "chosen_k": 4
+  },
+  "fairness_summary": [
+    {
+      "attribute": "Gender",
+      "groups_excluded_small_n": [],
+      "flagged_rate_gap": 0.0004055483719289932,
+      "recall_gap": 0.003798342541436517,
+      "fpr_gap": 0.013181931758238709
+    },
+    {
+      "attribute": "Age_Band",
+      "groups_excluded_small_n": [
+        "65+"
+      ],
+      "flagged_rate_gap": 0.03637976929902395,
+      "recall_gap": 0.025828186412127918,
+      "fpr_gap": 0.017978782802903406
+    }
+  ],
+  "top_shap_features": [
+    {
+      "Feature": "Total_Trans_Ct",
+      "mean_abs_shap": 1.9793
+    },
+    {
+      "Feature": "Total_Trans_Amt",
+      "mean_abs_shap": 1.4263
+    },
+    {
+      "Feature": "Total_Revolving_Bal",
+      "mean_abs_shap": 1.2075
+    },
+    {
+      "Feature": "Avg_Trans_Amt",
+      "mean_abs_shap": 1.0312
+    },
+    {
+      "Feature": "Total_Amt_Chng_Q4_Q1",
+      "mean_abs_shap": 0.5612
+    },
+    {
+      "Feature": "Trans_Ct_per_Active_Month",
+      "mean_abs_shap": 0.4864
+    },
+    {
+      "Feature": "Months_Inactive_12_mon",
+      "mean_abs_shap": 0.4844
+    },
+    {
+      "Feature": "Activity_Momentum",
+      "mean_abs_shap": 0.4517
+    }
+  ],
+  "runtime_seconds": 340.3
+}
