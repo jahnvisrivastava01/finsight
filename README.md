@@ -4,6 +4,15 @@ An end-to-end data-science project that predicts which credit-card customers are
 
 **Dataset:** [BankChurners](https://www.kaggle.com/datasets/sakshigoyal7/credit-card-customers) · 10,127 customers · 16.1% churn
 
+<p align="left">
+  <a href="https://jahnvisrivastava01-finsight-app-qikqq3.streamlit.app/">
+    <img src="https://img.shields.io/badge/📈_LIVE_DEMO-FINSIGHT_DS_WORKBENCH-10B981?style=for-the-badge&logo=streamlit&logoColor=white" alt="FinSight DS Workbench Live Demo" />
+  </a>
+  <a href="https://github.com/jahnvisrivastava01/finsight/actions">
+    <img src="https://img.shields.io/github/actions/workflow/status/jahnvisrivastava01/finsight/ci.yml?style=for-the-badge&label=CI_TESTS&logo=github" alt="CI Tests Status" />
+  </a>
+</p>
+
 | | |
 |---|---|
 | **Holdout ROC-AUC** | **0.993** (95% bootstrap CI 0.990–0.995) |
